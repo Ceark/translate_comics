@@ -76,14 +76,15 @@ class Comic(Folder):
     def number_last_chapter(self) -> int:
         """Номер последней главы.
 
-        Возвращает наибольший номер главы, преобразованный в int.
+        Возвращает в виде числа наибольший номер главы.
         Если глав нет, то возвращает 0."""
-        number = max(
-            self.list_chapters(), key=lambda x: Chapter(x).number, default=0
-        )
-        if isinstance(number, int):
-            return number
-        return int(number.number)
+        list_number: list[int | float] = [
+            chapter.number
+            for chapter
+            in self.list_chapters
+        ]
+        number = max(list_number, default=0)
+        return int(number)
 
     def create_chapters(self, quantity=1):
         """Создать несколько глав комикса."""
