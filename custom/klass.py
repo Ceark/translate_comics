@@ -76,7 +76,7 @@ class Comic(Folder):
     def number_last_chapter(self) -> int:
         """Номер последней главы.
 
-        Возвращает в виде числа наибольший номер главы.
+        Возвращает в виде числа наибольший целый номер главы.
         Если глав нет, то возвращает 0."""
         list_number: list[int | float] = [
             chapter.number
@@ -87,13 +87,15 @@ class Comic(Folder):
         return int(number)
 
     def create_chapters(self, quantity=1):
-        """Создать несколько глав комикса."""
+        """Создать несколько глав комикса со всем подпапками.
+
+        Если создается только одна глава, то возвращает ее Path."""
         number = self.number_last_chapter() + 1
         for number in range(number, number + quantity):
+            new_chapter = str(number).rjust(
+                self.settings['length_number'], '0'
+            )
             for folder in self.technical_folders:
-                new_chapter = str(number).rjust(
-                    self.settings['length_number'], '0'
-                )
                 Path(self, new_chapter, folder).mkdir(
                     exist_ok=True, parents=True
                 )
