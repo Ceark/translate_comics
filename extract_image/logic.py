@@ -7,14 +7,16 @@ import bs4
 import send2trash
 
 from constants import path_site_and_selectors
-from custom.klass import Comic, Chapter
+from custom.klass import Chapter, Comic
 from custom.typing import SiteSelectors
 
 
 def search_htm_files(comic: Path) -> list[tuple[Path, Path]]:
-    """Получить список кортежей, состоящих из адреса файла сайта
-    и адреса его папки с файлами."""
-    list_htm_and_folder: list[tuple[Path, Path]] = []
+    """
+    Получить список кортежей, состоящих из адреса файла сайта
+    и адреса его папки с файлами.
+    """
+    list_htm_and_folder = []
     for htm in comic.rglob('*.htm*'):
         if htm.is_file() and '.htm' in htm.suffix:
             folder = Path(htm.parent, htm.stem + '_files')
@@ -47,7 +49,8 @@ def specify_target(
 
 
 def identify_site(example_soup: bs4.BeautifulSoup):
-    """Получить адрес сайт из тэга link.
+    """
+    Получить адрес сайт из тэга link.
 
     Функция берет из тэга link адрес сайта, берет json-файлы из папки
     'site_and_selectors', находящейся рядом, и сравнивает адрес с 'name_site'
@@ -73,9 +76,7 @@ def identify_site(example_soup: bs4.BeautifulSoup):
 
 
 def search_name_image(site: bs4.BeautifulSoup, scheme: SiteSelectors):
-    """
-    Поиск имен файлов изображений в соответствии с полученной схемой.
-    """
+    """Поиск имен файлов изображений в соответствии с полученной схемой."""
     for selector in scheme['selectors']:
         images = site.select(selector)
         if images:
@@ -100,11 +101,12 @@ def validate_images(image_names: list[str], htm_folder: Path) -> list[Path]:
     if len(image_names) == len(images_path):
         return images_path
     else:
-        raise FileNotFoundError
+        return []
 
 
 def orchestra(comic: Comic, method: Callable, delete: bool, target: str):
-    """Управление извлечением изображений комикса.
+    """
+    Управление извлечением изображений комикса.
 
     comic - папка комикса;
     method - функция экстрации;
@@ -120,9 +122,8 @@ def orchestra(comic: Comic, method: Callable, delete: bool, target: str):
         if not site_scheme:
             continue
         image_names = search_name_image(example_soup, site_scheme)
-        try:
-            image_paths = validate_images(image_names, folder)
-        except FileNotFoundError:
+        image_paths = validate_images(image_names, folder)
+        if not image_paths:
             continue
         (folder.parent / target).mkdir(exist_ok=True)
         method(images=image_paths, target=folder.parent / target)

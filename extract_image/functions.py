@@ -10,6 +10,8 @@ def copy_images(images: list[Path], target: Path):
 
     Если в папке уже содержатся файлы с таким же именем, то они будут заменены.
     """
+    #  Как вариант: передавать функцию, которая будет решать,
+    #  что делать, если есть файлы с одинаковыми именами
     for index, image in enumerate(images, 1):
         new_name = str(index) + image.suffix
         shutil.copy(
@@ -20,7 +22,7 @@ def copy_images(images: list[Path], target: Path):
 
 def unite(images: list[Path], target: Path):
     """
-    Функция объединяет изображения в файл 'Union.png' (оригиналы не изменятся)
+    Функция объединяет изображения в файл 'Union.png'
     и сохранит его в папку target.
     """
     width, height = 0, 0
