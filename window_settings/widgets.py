@@ -68,19 +68,3 @@ def tk_button(root: tk.Frame, text: str, **kwargs):
     button = ttk.Button(root, text=text)
     button.grid(**kwargs)
     return button
-
-# def save_button(
-#         window: tk.Toplevel,
-#         column: int, row: int,
-#         settings: Settings,
-#         widgets_var: SettingsVar,
-#         widgets_main: WidgetsMain,
-#         widgets_main_var: WidgetsMainVar
-# ):
-#     """Кнопка сохранения файла настроек."""
-#     command = partial(
-#         update_settings, settings, widgets_var, widgets_main,
-#         widgets_main_var
-#     )
-#     button = tk.Button(window, text='Сохранить', command=command)
-#     button.grid(column=column, row=row, columnspan=window.grid_size()[0])

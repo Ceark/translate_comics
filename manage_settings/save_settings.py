@@ -4,19 +4,15 @@ from pathlib import Path
 from custom.typing import Settings
 
 
-def default_for_path(obj):
-    """
-    Обработка объектов Path для json.
-    """
+def default_for_path(obj: Path):
+    """Обработка объектов Path для json."""
     if isinstance(obj, Path):
-        return f"{obj._raw_path}"
+        return f"{str(obj).replace('/', '\\')}"
     raise TypeError(f'Cannot serialize object of {type(obj)}')
 
 
 def save_dict_settings(path: Path, dct: Settings):
-    """
-    Сохранить словарь настроек как json-файл.
-    """
+    """Сохранить словарь настроек как json-файл."""
     with open(path, 'w', encoding='utf-8') as fl:
         json.dump(
             dct, fl, indent=4, ensure_ascii=False,

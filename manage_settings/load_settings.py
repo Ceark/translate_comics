@@ -1,24 +1,9 @@
 import json
 from pathlib import Path
 
-from custom.klass import Folder, update_union
+from constants import default_settings
+from custom.klass import Folder
 from custom.typing import Settings
-
-default_settings: Settings = {
-    'base_dir': Path().cwd(),
-    'original': 'Original',
-    'editor': 'Редактор',
-    'translate': 'Перевод',
-    'other_folder': ['Текст'],
-    'delete': False,
-    'length_number': 2,
-    'ignore_folder': ['.git'],
-    'move_images': {
-        'where': 'Original',
-        'to': 'Редактор',
-        'suffix': ''
-    }
-}
 
 
 def custom_object_hook(dct: dict):
@@ -45,24 +30,19 @@ def load_settings(path: Path) -> Settings:
     Поле 'base_dir' обрабатывается отдельно, см. object_hook.
     """
     try:
-        with open(path, 'r', encoding='utf-8') as file:
-            settings: Settings = json.load(
-                file, object_hook=custom_object_hook
-            )
-    except (FileNotFoundError, Exception):
+        with open(path, 'r', encoding='utf-8') as fl:
+            settings: Settings = json.load(fl, object_hook=custom_object_hook)
+    except FileNotFoundError:
+        # FileNotFoundError - если файл с настройками не существует
         settings = default_settings
+
+    settings['technical_folder'] = (
+        settings['other_folder'] + [settings['original']]
+    )
 
     for key in default_settings:
         if key not in settings:
             settings[key] = default_settings[key]
-
-    technical_folder = [
-        settings['original'],
-        settings['editor'],
-        settings['translate']
-    ] + settings['other_folder']
-    update_union(Folder.technical_folders, technical_folder)
-    update_union(Folder.ignored_folders, settings['ignore_folder'])
     Folder.settings = settings
 
     return settings

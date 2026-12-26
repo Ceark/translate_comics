@@ -2,6 +2,8 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import ttk
 
+from constants import text
+
 from .subfunctions import list_comics_combobox_update
 from .validation import check_num, check_suffix
 
@@ -61,15 +63,16 @@ def comics_list(
 def extraction(root: tk.Frame, regime_variable: tk.StringVar, **kwargs):
     """Кнопка экстракции и пара радиокнопок."""
     rad_copy = ttk.Radiobutton(
-        root, text='Копировать', variable=regime_variable, value='copy'
+        root, text=text['copy'], variable=regime_variable, value='copy'
     )
     rad_union = ttk.Radiobutton(
-        root, text='Объединить', variable=regime_variable, value='union'
+        root, text=text['union'], variable=regime_variable,
+        value='union'
     )
     rad_copy.grid(**kwargs, sticky='nw')
     rad_union.grid(**kwargs, sticky='w')
 
-    button_extract = ttk.Button(root, text='Извлечь')
+    button_extract = ttk.Button(root, text=text['extract'])
     button_extract.grid(**kwargs, sticky='s')
     return button_extract
 
@@ -84,10 +87,7 @@ def add_chapters(root: tk.Frame, quantity_variable: tk.IntVar, **kwargs):
     )
     quantity_entry.grid(**kwargs, sticky='n')
 
-    button_add_chapters = ttk.Button(
-        root,
-        text='Добавить часть'
-    )
+    button_add_chapters = ttk.Button(root, text=text['add_chapter'])
     button_add_chapters.grid(**kwargs, sticky='s')
     return button_add_chapters
 
@@ -97,7 +97,8 @@ def move_images(
         where_to_variable: tk.StringVar, suffix_variable: tk.StringVar,
         values: list[str], **kwargs
 ):
-    """Кнопка перемещения изображений, два комбобокса выбора - откуда и куда,
+    """
+    Кнопка перемещения изображений, два комбобокса выбора - откуда и куда,
     символ стрелки, поле ввода для суффикса перемещаемых файлов.
     """
     combobox_where_from = ttk.Combobox(
@@ -130,7 +131,7 @@ def move_images(
 
     button_move_file = ttk.Button(
         root,
-        text='Переместить'
+        text=text['move']
     )
     button_move_file.grid(**kwargs, sticky='s')
     return button_move_file
@@ -151,13 +152,14 @@ def create_shortcut(
 
     button_shortcut = ttk.Button(
         root,
-        text='Создать ярлыки',
+        text=text['create']
     )
     button_shortcut.grid(sticky='s', **kwargs)
     return button_shortcut
 
 
 def window_settings(root: tk.Frame, **kwargs):
-    button = ttk.Button(root, text='Настройки')
+    "Кнопка открытия окна настроек."
+    button = ttk.Button(root, text=text['settings'])
     button.grid(**kwargs)
     return button

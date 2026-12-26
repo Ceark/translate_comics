@@ -4,34 +4,27 @@ from constants import pattern
 from custom.typing import Settings
 
 
-def update_union(old_list: list[str], new_list: list[str]):
-    """Заменить содежимое списка содержимым другого списка."""
-    old_list.clear()
-    old_list.extend(new_list)
-
-
-class IsNotChapterError(Exception):
-    pass
+def rjust_number(number: int, length_number: int):
+    return str(number).rjust(length_number, '0')
 
 
 class Folder(Path):
     """Заготовка папки."""
-    technical_folders: list[str] = []
-    ignored_folders: list[str] = []
     settings = Settings()
-
-    @property
-    def union_folders(self):
-        """Список технических и игнорируемых папок."""
-        return self.technical_folders + self.ignored_folders
 
 
 class Chapter(Folder):
     """Глава комикса."""
     def is_chapter(self) -> bool:
-        """Является ли этот путь главой комикса."""
+        """
+        Является ли этот путь главой комикса.
+
+        Путь является главой комикса, если это папка,
+        если её имя начинается с числа
+        и если её имя не входит в число технических папок.
+        """
         if (
-            self.name not in self.union_folders
+            self.name not in self.settings['technical_folder']
             and self.name[0].isdecimal()
             and self.is_dir()
         ):
@@ -44,20 +37,24 @@ class Chapter(Folder):
         if self.is_chapter():
             number = pattern.match(self.name).group()
             return float(number) if '.' in number else int(number)
-        raise IsNotChapterError
 
     @property
     def rjust_number(self) -> str:
         """Номер главы комикса в виде строки с учетом length_number."""
-        return str(self.number).rjust(self.settings['length_number'], '0')
+        return rjust_number(self.number, self.settings['length_number'])
 
 
 class Comic(Folder):
     """Комикс."""
     def is_comic(self) -> bool:
-        """Является ли этот путь комиксом."""
+        """
+        Является ли этот путь комиксом.
+
+        Путь является комиксом, если это папка
+        и если его имя не входит в число игнорируемых папок.
+        """
         if (
-            self.name not in self.union_folders
+            self.name not in self.settings['ignore_folder']
             and self.is_dir()
         ):
             return True
@@ -74,10 +71,12 @@ class Comic(Folder):
         return chapters
 
     def number_last_chapter(self) -> int:
-        """Номер последней главы.
+        """
+        Номер последней главы.
 
         Возвращает в виде числа наибольший целый номер главы.
-        Если глав нет, то возвращает 0."""
+        Если глав нет, то возвращает 0.
+        """
         list_number: list[int | float] = [
             chapter.number
             for chapter
@@ -87,15 +86,15 @@ class Comic(Folder):
         return int(number)
 
     def create_chapters(self, quantity=1):
-        """Создать несколько глав комикса со всем подпапками.
+        """
+        Создать несколько глав комикса со всем подпапками.
 
-        Если создается только одна глава, то возвращает ее Path."""
+        Если создается только одна глава, то возвращает ее Path.
+        """
         number = self.number_last_chapter() + 1
         for number in range(number, number + quantity):
-            new_chapter = str(number).rjust(
-                self.settings['length_number'], '0'
-            )
-            for folder in self.technical_folders:
+            new_chapter = rjust_number(number, self.settings['length_number'])
+            for folder in self.settings['technical_folders']:
                 Path(self, new_chapter, folder).mkdir(
                     exist_ok=True, parents=True
                 )

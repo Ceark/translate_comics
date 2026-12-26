@@ -63,10 +63,12 @@ def command_shortcut(
         base_dir: Path, comic_variable: tk.StringVar,
         folders_variable: tk.StringVar
 ):
-    """Функция для кнопки создания ярлыков.
+    """
+    Функция для кнопки создания ярлыков.
 
     Если в папке есть файлы с одинаковыми именами и разными суффиксами,
-    то ярлыком станет только последний."""
+    то ярлыком станет только последний.
+    """
     comic = Comic(base_dir / comic_variable.get())
     shortcut_folder = comic / folders_variable.get()
     shortcut_folder.mkdir(exist_ok=True)

@@ -13,8 +13,6 @@ def open_settings(root: tk.Tk, settings: Settings):
     variable: SettingsVar = {
         'base_dir': tk.StringVar(value=str(settings['base_dir'])),
         'original': tk.StringVar(value=settings['original']),
-        'editor': tk.StringVar(value=settings['editor']),
-        'translate': tk.StringVar(value=settings['translate']),
         'other_folder': tk.StringVar(
             value=', '.join(settings['other_folder'])
         ),
@@ -48,16 +46,6 @@ def open_settings(root: tk.Tk, settings: Settings):
         mainframe, variable['original'],
         **{'column': 1, 'row': next(iterator)}
     )
-    # Поле папки с изменяемыми файлами
-    tk_entry(
-        mainframe, variable['editor'],
-        **{'column': 1, 'row': next(iterator)}
-    )
-    # Поле папки перевода
-    tk_entry(
-        mainframe, variable['translate'],
-        **{'column': 1, 'row': next(iterator)}
-    )
     # Поле для других папок
     tk_entry(
         mainframe, variable['other_folder'],
@@ -79,11 +67,7 @@ def open_settings(root: tk.Tk, settings: Settings):
         **{'column': 1, 'row': next(iterator)}
     )
     # Перемещение файлов
-    folders_settings = [
-        settings['original'],
-        settings['editor'],
-        settings['translate']
-    ] + settings['other_folder']
+    folders_settings = settings['technical_folder']
     # Откуда перемещать файлы
     tk_combobox(
         mainframe, variable['move_images']['where'], folders_settings,
@@ -107,32 +91,3 @@ def open_settings(root: tk.Tk, settings: Settings):
     )['command'] = command_save
     # Запуск
     window.mainloop()
-
-
-# def open_settings(
-#         root_window: tk.Tk,
-#         settings: Settings,
-#         strings: tuple,
-#         widgets_main: WidgetsMain,
-#         widgets_main_var: WidgetsMainVar
-# ):
-#     window = window_settings(root_window, 'Settings', '300x300+550+220', 3, 8)
-#     tk_labels(window, strings, 0, 5)
-#     widgets_var = SettingsVar(
-#         base_dir=first_row(window, 1, 0, str(settings['base_dir'])),
-#         original=folder_name(window, 1, 1, settings['original']),
-#         editor=folder_name(window, 1, 2, settings['editor']),
-#         translate=folder_name(window, 1, 3, settings['translate']),
-#         other_folder=folder_name(
-#             window, 1, 4, ', '.join(settings['other_folder'])
-#         ),
-#         delete=tk_checkbutton(window, 1, 5, settings['delete']),
-#         length_number=tk_spinbox(window, 1, 6, settings['length_number'])
-#     )
-#     save_button(
-#          window=window,
-#          column=0, row=7,
-#          settings=settings,
-#          widgets_var=widgets_var, widgets_main=widgets_main,
-#          widgets_main_var=widgets_main_var
-#     )

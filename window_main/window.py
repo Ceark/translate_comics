@@ -50,11 +50,7 @@ def open_main(settings: Settings):
     button_extract['command'] = functon_extract
 
     # Переместить изображения
-    values = [
-        settings['original'],
-        settings['editor'],
-        settings['translate']
-    ] + settings['other_folder']
+    values = settings['technical_folder']
     button_move_images = move_images(
         mainframe,
         variable['where_from'],
