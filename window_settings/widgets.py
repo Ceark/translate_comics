@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import ttk
 
+from .validation import check_suffix
+
 
 def window_settings(root: tk.Tk, title: str, geometry: str):
     """Создание дочернего окна настроек."""
@@ -39,6 +41,16 @@ def tk_entry(root: tk.Frame, variable: tk.StringVar, **kwargs):
     entry = tk.Entry(root, textvariable=variable)
     entry.grid(**kwargs)
     return entry
+
+
+def tk_entry_suffix(root: tk.Frame, variable: tk.StringVar, **kwargs):
+    check_suffix_wrapper = (root.register(check_suffix), '%P')
+    entry_suffix = ttk.Entry(
+        root, validatecommand=check_suffix_wrapper,
+        width=8, validate='key',
+        justify='center', textvariable=variable
+        )
+    entry_suffix.grid(**kwargs)
 
 
 def tk_checkbutton(root: tk.Frame, variable: tk.BooleanVar, **kwargs):

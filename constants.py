@@ -17,7 +17,7 @@ default_settings: Settings = {
     'move_images': {
         'where': 'Original',
         'to': 'Редактор',
-        'suffix': '',
+        'suffix': '*.png',
     }
 }
 

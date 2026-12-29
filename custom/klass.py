@@ -80,7 +80,7 @@ class Comic(Folder):
         list_number: list[int | float] = [
             chapter.number
             for chapter
-            in self.list_chapters
+            in self.list_chapters()
         ]
         number = max(list_number, default=0)
         return int(number)
@@ -94,7 +94,7 @@ class Comic(Folder):
         number = self.number_last_chapter() + 1
         for number in range(number, number + quantity):
             new_chapter = rjust_number(number, self.settings['length_number'])
-            for folder in self.settings['technical_folders']:
+            for folder in self.settings['technical_folder']:
                 Path(self, new_chapter, folder).mkdir(
                     exist_ok=True, parents=True
                 )

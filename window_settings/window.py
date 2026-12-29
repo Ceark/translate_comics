@@ -6,7 +6,8 @@ from custom.typing import Settings, SettingsVar
 
 from .functions import button_choose, update_settings
 from .widgets import (tk_button, tk_checkbutton, tk_combobox, tk_entry,
-                      tk_frame, tk_labels, tk_spinbox, window_settings)
+                      tk_entry_suffix, tk_frame, tk_labels, tk_spinbox,
+                      window_settings)
 
 
 def open_settings(root: tk.Tk, settings: Settings):
@@ -79,7 +80,7 @@ def open_settings(root: tk.Tk, settings: Settings):
         **{'column': 1, 'row': next(iterator)}
     )
     # Суффикс
-    tk_entry(
+    tk_entry_suffix(
         mainframe, variable['move_images']['suffix'],
         **{'column': 1, 'row': next(iterator)}
     )
